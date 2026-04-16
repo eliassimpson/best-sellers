@@ -1,0 +1,19 @@
+{
+  "tasks": {
+    "up": "docker compose up",
+    "connect": "psql postgres://admin@127.0.0.1:5433/bookstore",
+    "create": "psql postgres://admin@127.0.0.1:5433/bookstore -a -q -f 'sqlScripts/initialize.sql'",
+    "hydrate": "DENO_TLS_CA_STORE=system deno run --env-file --allow-env --allow-net getBestSellers.ts",
+    "deleted": "psql postgres://admin@127.0.0.1:5433/bookstore -a -q -f 'sqlScripts/deleteTables.sql'",
+    "clear": "psql postgres://admin@127.0.0.1:5433/bookstore -c TRUNCATE TABLE author_book_associations, authors, lists, books;"
+  },
+  "imports": {
+    "pg": "npm:pg@^8.20.0"
+  },
+  "dependencies": {
+    "jsr:@db/postgres": "1.2.2",
+  },
+  "devDependencies": {
+    "prettier": "^3.8.1"
+  },
+}
